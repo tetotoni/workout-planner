@@ -1,0 +1,16 @@
+{
+  "workouts": [{
+      "name": "Upper body I",
+      "exercises": []
+    },
+    {
+      "name": "Lower body I",
+      "exercises": []
+    },
+    {
+      "name": "Upper body II",
+      "exercises": []
+    }
+
+  ]
+}

@@ -22,6 +22,10 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewScreenSizes
 import com.example.workoutplanner.ui.theme.WorkoutPlannerTheme
 
+import com.example.workoutplanner.ui.screens.HomeScreen
+import com.example.workoutplanner.ui.screens.Plan
+import com.example.workoutplanner.ui.screens.Profile
+
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -31,8 +35,13 @@ class MainActivity : ComponentActivity() {
                 WorkoutPlannerApp()
             }
         }
+
+        applicationContext
+
     }
 }
+
+
 
 @PreviewScreenSizes
 @Composable
@@ -59,8 +68,8 @@ fun WorkoutPlannerApp() {
         Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
             when (currentDestination) {
                 AppDestinations.HOME -> HomeScreen(Modifier.padding(innerPadding))
-                AppDestinations.FAVORITES -> Greeting("favorites", Modifier.padding(innerPadding))
-                AppDestinations.PROFILE -> Greeting("profile", Modifier.padding(innerPadding))
+                AppDestinations.PLAN -> Plan(Modifier.padding(innerPadding))
+                AppDestinations.PROFILE -> Profile(Modifier.padding(innerPadding))
             }
         }
     }
@@ -71,17 +80,10 @@ enum class AppDestinations(
     val icon: Int,
 ) {
     HOME("Home", R.drawable.ic_home),
-    FAVORITES("Favorites", R.drawable.ic_favorite),
+    PLAN("Plan", R.drawable.ic_favorite),
     PROFILE("Profile", R.drawable.ic_account_box),
 }
 
-@Composable
-fun HomeScreen(modifier: Modifier = Modifier) {
-    Text(
-        text = "Homepage",
-        modifier = modifier
-    )
-}
 
 @Composable
 fun Greeting(name: String, modifier: Modifier = Modifier) {
